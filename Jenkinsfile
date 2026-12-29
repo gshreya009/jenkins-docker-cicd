@@ -28,6 +28,23 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
+                sh '''
+                    echo "Checking Jenkins workspace"
+                    pwd
+                    ls -la
+
+                    echo "Checking Dockerfile"
+                    if [ -f Dockerfile ]; then
+                        echo "Dockerfile FOUND"
+                        cat Dockerfile
+                    else
+                        echo "Dockerfile NOT FOUND"
+                    fi
+
+                    echo "Checking Git tracking"
+                    git ls-files -s Dockerfile
+                '''
+
                 sh 'docker build -t shreya-python-app:latest .'
             }
         }
